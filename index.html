@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyokko Space — Design GFX &amp; Banners</title>
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-elevated: #0b0e14;
+      --bg-card: #0f131b;
+      --border: #1b2433;
+      --border-cyan: rgba(0, 240, 255, 0.35);
+      --cyan: #00f0ff;
+      --cyan-soft: rgba(0, 240, 255, 0.12);
+      --cyan-hover: #38f5ff;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.05), transparent 40%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      transform: rotate(45deg);
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .btn-tiktok-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-tiktok-nav:hover {
+      background: var(--cyan);
+      color: #050608;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--cyan);
+      color: #050608;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--cyan-hover);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .hero-showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(0, 240, 255, 0.08);
+    }
+
+    .hero-showcase img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #080b10;
+    }
+
+    .hero-showcase-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .hero-showcase-caption strong {
+      color: var(--cyan);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .section-head h2 span {
+      color: var(--cyan);
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 520px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    /* Portfolio Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .art-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.25s ease;
+    }
+
+    .art-card:hover {
+      border-color: var(--border-cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .art-card.hidden {
+      display: none;
+    }
+
+    .art-thumb {
+      position: relative;
+      background: #080a0f;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .art-thumb.square {
+      aspect-ratio: 4 / 3;
+    }
+
+    .art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .art-card:hover .art-thumb img {
+      transform: scale(1.03);
+    }
+
+    .art-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      background: #090d14;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .art-fallback code {
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .art-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .art-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .file-ref {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .art-body h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .art-body p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-card {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-card:hover {
+      background: var(--cyan);
+      color: #050608;
+    }
+
+    /* Pricing */
+    .pricing-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.12);
+    }
+
+    .popular-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cyan);
+      color: #050608;
+    }
+
+    .price-card h3 {
+      font-size: 1.15rem;
+    }
+
+    .price-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .price-value small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 6px 0 10px;
+      flex: 1;
+    }
+
+    .price-list li::before {
+      content: "◆ ";
+      color: var(--cyan);
+      font-size: 0.75rem;
+    }
+
+    /* Order Form */
+    .order-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-box,
+    .summary-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .summary-box {
+      border-color: var(--border-cyan);
+      position: sticky;
+      top: 90px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #070a10;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-row input[type="color"] {
+      width: 48px;
+      height: 42px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .protocol-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .dm-preview {
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.86rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin: 14px 0;
+      line-height: 1.5;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 0.83rem;
+      color: var(--cyan);
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 4, 8, 0.9);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 900px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-cyan);
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #050608;
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-inner a {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#topo" class="brand">
+        <span class="brand-dot"></span>
+        KYOKKO <span>SPACE</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#portfolio">Portfólio</a>
+        <a href="#valores">Valores</a>
+        <a href="#orcamento">Fazer Pedido</a>
+      </nav>
+
+      <a class="btn-tiktok-nav" href="https://www.tiktok.com/@kyokkodesign.grafic" target="_blank" rel="noopener noreferrer">
+        TikTok @kyokkodesign.grafic
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-top">Encomendas Abertas • R$ 2,00 a R$ 5,00</div>
+          <h1>Banners GFX &amp; Artes de Personagem no estilo <span>Kyokko Space</span></h1>
+          <p>
+            Edições personalizadas com tipografia estilizada, recortes pop, tema editorial e personagens
+            para perfil, servidor, recepção e divulgação. Escolha uma referência do portfólio e envie
+            seu pedido direto para o TikTok <strong>@kyokkodesign.grafic</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#orcamento" class="btn-primary">Montar Pedido Agora</a>
+            <a href="#portfolio" class="btn-secondary">Ver Trabalhos Feitos</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <img
+            src="6173.jpeg"
+            alt="Kyoko Designer — Arte de destaque do portfólio"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="art-fallback" style="position:static; height:240px; border-radius:10px;">
+            <span>Guarde a imagem em <code>artes/6173.jpeg</code></span>
+          </div>
+          <div class="hero-showcase-caption">
+            <span>Destaque: <strong>Kyoko Designer</strong></span>
+            <span>@kyokkodesign.grafic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Portfólio <span>Kyokko</span></h2>
+            <p>Trabalhos reais produzidos para perfis, recepções e banners temáticos. Clique na imagem para ampliar ou peça um estilo semelhante.</p>
+          </div>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filtrar trabalhos">
+          <button class="filter-btn active" data-filter="todos">Todos (6)</button>
+          <button class="filter-btn" data-filter="banner">Banners &amp; Headers</button>
+          <button class="filter-btn" data-filter="chibi">Chibi &amp; Recepção</button>
+          <button class="filter-btn" data-filter="editorial">Editorial &amp; Revista</button>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Arte 1: 12114.jpeg -->
+          <article class="art-card" data-category="banner">
+            <div class="art-thumb" onclick="openModal('artes/12114.jpeg', 'Shiroi Nisshuku — Banner & Chibi')">
+              <img
+                src="artes/12114.jpeg"
+                alt="Shiroi Nisshuku"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="art-fallback">
+                <strong>Shiroi Nisshuku</strong>
+                <span>Guarde o ficheiro em <code>artes/12114.jpeg</code></span>
+              </div>
+            </div>
+            <div class="art-body">
+              <div class="art-meta">
+                <span class="tag">Banner &amp; Chibi</span>
+                <span class="file-ref">12114.jpeg</span>
+              </div>
+              <h3>Shiroi Nisshuku</h3>
+              <p>Composição escura em vermelho e laranja com personagem principal, versão chibi e tipografia bubble brilhante.</p>
+              <div class="card-actions">
+                <button class="btn-card" type="button" onclick="selectPreset('Banner / Header GFX (R$ 3,50)', 'Estilo Shiroi Nisshuku (12114.jpeg)')">
+                  Pedir estilo semelhante
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arte 2: 12019.jpeg -->
+          <article class="art-card" data-category="chibi">
+            <div class="art-thumb square" onclick="openModal('artes/12019.jpeg', 'Recepção — Arte Chibi Roxo & Amarelo')">
+              <img
+                src="artes/12019.jpeg"
+                alt="Arte Recepção Chibi"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="art-fallback">
+                <strong>Recepção (Chibi)</strong>
+                <span>Guarde o ficheiro em <code>artes/12019.jpeg</code></span>
+              </div>
+            </div>
+            <div class="art-body">
+              <div class="art-meta">
+                <span class="tag">Chibi / Recepção</span>
+                <span class="file-ref">12019.jpeg</span>
+              </div>
+              <h3>Placa / Arte de Recepção</h3>
+              <p>Arte vibrante em roxo e amarelo com chibi centralizado, pérolas, brilhos e lettering de destaque para servidor ou perfil.</p>
+              <div class="card-actions">
+                <button class="btn-card" type="button" onclick="selectPreset('Arte Chibi / Recepção (R$ 2,00)', 'Estilo Recepção Chibi (12019.jpeg)')">
+                  Pedir estilo semelhante
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arte 3: 7830.jpeg -->
+          <article class="art-card" data-category="banner">
+            <div class="art-thumb" onclick="openModal('artes/7830.jpeg', 'New Banner — Estilo Pop Azul & Roxo')">
+              <img
+                src="artes/7830.jpeg"
+                alt="New Banner Pop"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="art-fallback">
+                <strong>New Banner</strong>
+                <span>Guarde o ficheiro em <code>artes/7830.jpeg</code></span>
+              </div>
+            </div>
+            <div class="art-body">
+              <div class="art-meta">
+                <span class="tag">Banner Pop</span>
+                <span class="file-ref">7830.jpeg</span>
+              </div>
+              <h3>New Banner (Azul &amp; Roxo)</h3>
+              <p>Banner horizontal dinâmico com recortes diagonais, estrelas pop e tipografia azul com contorno branco.</p>
+              <div class="card-actions">
+                <button class="btn-card" type="button" onclick="selectPreset('Banner / Header GFX (R$ 3,50)', 'Estilo New Banner Pop (7830.jpeg)')">
+                  Pedir estilo semelhante
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arte 4: 6313.jpeg -->
+          <article class="art-card" data-category="editorial">
+            <div class="art-thumb" onclick="openModal('artes/6313.jpeg', 'Chiori Atelier — Estilo Editorial / Revista')">
+              <img
+                src="artes/6313.jpeg"
+                alt="Chiori Atelier"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="art-fallback">
+                <strong>Chiori Atelier</strong>
+                <span>Guarde o ficheiro em <code>artes/6313.jpeg</code></span>
+              </div>
+            </div>
+            <div class="art-body">
+              <div class="art-meta">
+                <span class="tag">Editorial / Revista</span>
+                <span class="file-ref">6313.jpeg</span>
+              </div>
+              <h3>Chiori Atelier</h3>
+              <p>Estética de capa de revista em dourado, marrom e vermelho com dupla renderização de personagem e tipografia serifada.</p>
+              <div class="card-actions">
+                <button class="btn-card" type="button" onclick="selectPreset('Banner Editorial / Completo (R$ 5,00)', 'Estilo Chiori Atelier (6313.jpeg)')">
+                  Pedir estilo semelhante
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arte 5: 6173.jpeg -->
+          <article class="art-card" data-category="editorial">
+            <div class="art-thumb" onclick="openModal('artes/6173.jpeg', 'Kyoko Designer — Banner Editorial')">
+              <img
+                src="artes/6173.jpeg"
+                alt="Kyoko Designer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="art-fallback">
+                <strong>Kyoko Designer</strong>
+                <span>Guarde o ficheiro em <code>artes/6173.jpeg</code></span>
+              </div>
+            </div>
+            <div class="art-body">
+              <div class="art-meta">
+                <span class="tag">Editorial / Completo</span>
+                <span class="file-ref">6173.jpeg</span>
+              </div>
+              <h3>Kyoko Designer</h3>
+              <p>Layout temático em vermelho vinho e preto com quadros secundários no topo, elementos gráficos e lettering personalizado.</p>
+              <div class="card-actions">
+                <button class="btn-card" type="button" onclick="selectPreset('Banner Editorial / Completo (R$ 5,00)', 'Estilo Kyoko Designer (6173.jpeg)')">
+                  Pedir estilo semelhante
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Arte 6: 10760.jpeg -->
+          <article class="art-card" data-category="banner">
+            <div class="art-thumb" onclick="openModal('artes/10760.jpeg', 'Pwnatious — Banner Roxo, Magenta & Dourado')">
+              <img
+                src="artes/10760.jpeg"
+                alt="Banner Pwnatious"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="art-fallback">
+                <strong>Pwnatious</strong>
+                <span>Guarde o ficheiro em <code>artes/10760.jpeg</code></span>
+              </div>
+            </div>
+            <div class="art-body">
+              <div class="art-meta">
+                <span class="tag">Banner &amp; Header</span>
+                <span class="file-ref">10760.jpeg</span>
+              </div>
+              <h3>Pwnatious</h3>
+              <p>Banner horizontal em roxo, magenta e dourado com tipografia em destaque, brilhos, engrenagens e personagem estilizada.</p>
+              <div class="card-actions">
+                <button class="btn-card" type="button" onclick="selectPreset('Banner / Header GFX (R$ 3,50)', 'Estilo Pwnatious (10760.jpeg)')">
+                  Pedir estilo semelhante
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section id="valores" class="pricing-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tabela de <span>Valores</span></h2>
+            <p>Preços acessíveis entre R$ 2,00 e R$ 5,00. Selecione a opção desejada para preencher o formulário automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Arte Chibi / Recepção</h3>
+            <div class="price-value">R$ 2,00 <small>/ arte</small></div>
+            <ul class="price-list">
+              <li>Formato quadrado ou vertical</li>
+              <li>1 personagem / chibi com texto principal</li>
+              <li>Elementos fofos, brilhos e paleta à escolha</li>
+            </ul>
+            <button class="btn-secondary" type="button" onclick="selectPreset('Arte Chibi / Recepção (R$ 2,00)', '')">
+              Escolher R$ 2,00
+            </button>
+          </div>
+
+          <div class="price-card featured">
+            <span class="popular-pill">Mais Pedido</span>
+            <h3>Banner / Header GFX</h3>
+            <div class="price-value">R$ 3,50 <small>/ banner</small></div>
+            <ul class="price-list">
+              <li>Formato horizontal para perfil ou canal</li>
+              <li>Tipografia estilizada + recortes e efeitos</li>
+              <li>Cores personalizadas do seu personagem</li>
+            </ul>
+            <button class="btn-primary" type="button" onclick="selectPreset('Banner / Header GFX (R$ 3,50)', '')">
+              Escolher R$ 3,50
+            </button>
+          </div>
+
+          <div class="price-card">
+            <h3>Banner Editorial / Completo</h3>
+            <div class="price-value">R$ 5,00 <small>/ completo</small></div>
+            <ul class="price-list">
+              <li>Composição estilo revista / múltiplos quadros</li>
+              <li>Até 2 renders ou variações do personagem</li>
+              <li>Acabamento detalhado com texturas e overlays</li>
+            </ul>
+            <button class="btn-secondary" type="button" onclick="selectPreset('Banner Editorial / Completo (R$ 5,00)', '')">
+              Escolher R$ 5,00
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orçamento -->
+    <section id="orcamento">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Fazer <span>Pedido</span></h2>
+            <p>Preencha os detalhes da sua arte abaixo. O resumo é gerado na hora para você copiar e colar na DM do TikTok.</p>
+          </div>
+        </div>
+
+        <div class="order-layout">
+          <form class="form-box" id="orderForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="clientUser">Seu @ (TikTok ou Discord)</label>
+                <input type="text" id="clientUser" placeholder="@seuusuario" required />
+              </div>
+
+              <div class="form-group">
+                <label for="packageSelect">Tipo &amp; Valor</label>
+                <select id="packageSelect">
+                  <option value="Arte Chibi / Recepção (R$ 2,00)">Arte Chibi / Recepção — R$ 2,00</option>
+                  <option value="Banner / Header GFX (R$ 3,50)" selected>Banner / Header GFX — R$ 3,50</option>
+                  <option value="Banner Editorial / Completo (R$ 5,00)">Banner Editorial / Completo — R$ 5,00</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="artText">Texto / Nome que vai na arte</label>
+                <input type="text" id="artText" placeholder="Ex: Seu nick, Recepção, Atelier..." required />
+              </div>
+
+              <div class="form-group">
+                <label for="characterName">Personagem &amp; Obra</label>
+                <input type="text" id="characterName" placeholder="Ex: Chiori (Genshin), OC, etc." required />
+              </div>
+
+              <div class="form-group">
+                <label for="referenceStyle">Referência do Portfólio</label>
+                <input type="text" id="referenceStyle" placeholder="Ex: Estilo Pwnatious (10760.jpeg)" />
+              </div>
+
+              <div class="form-group">
+                <label for="mainColorHex">Cor Principal</label>
+                <div class="color-row">
+                  <input type="color" id="mainColorPicker" value="#00f0ff" aria-label="Seletor de cor" />
+                  <input type="text" id="mainColorHex" value="#00f0ff (Azul Ciano)" />
+                </div>
+              </div>
+
+              <div class="form-group full">
+                <label for="details">Detalhes extras (vibe, fundo, elementos)</label>
+                <textarea id="details" placeholder="Descreva se quer estilo fofo, dark, revista, estrelas, engrenagens, etc."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">
+              Gerar Protocolo &amp; Atualizar Resumo
+            </button>
+          </form>
+
+          <aside class="summary-box" aria-live="polite">
+            <div class="protocol-badge" id="protocolDisplay">Protocolo: #KYK-2026</div>
+            <h3>Resumo para DM do TikTok</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+              Copie a mensagem abaixo e envie para <strong>@kyokkodesign.grafic</strong>:
+            </p>
+
+            <pre class="dm-preview" id="dmPreview"></pre>
+
+            <div class="summary-actions">
+              <button type="button" class="btn-primary" id="copyBtn">
+                Copiar Pedido para DM
+              </button>
+              <a
+                class="btn-secondary"
+                href="https://www.tiktok.com/@kyokkodesign.grafic"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir TikTok @kyokkodesign.grafic
+              </a>
+              <div class="copy-feedback" id="copyFeedback"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 <strong>Kyokko Space</strong> — Artes GFX &amp; Banners</span>
+      <span>
+        Encomendas via TikTok:
+        <a href="https://www.tiktok.com/@kyokkodesign.grafic" target="_blank" rel="noopener noreferrer">
+          @kyokkodesign.grafic
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Modal de Ampliação -->
+  <div class="modal" id="artModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="Visualização da arte" />
+      <div class="modal-bar">
+        <span id="modalTitle" style="font-weight: 700; color: var(--cyan);"></span>
+        <button type="button" class="btn-secondary" style="padding: 7px 14px;" onclick="closeModal()">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Filtros do Portfólio
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const artCards = document.querySelectorAll('.art-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        artCards.forEach((card) => {
+          if (filter === 'todos' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Modal de Imagem
+    const artModal = document.getElementById('artModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+
+    function openModal(src, title) {
+      modalImg.src = src;
+      modalTitle.textContent = title;
+      artModal.classList.add('open');
+    }
+
+    function closeModal(event) {
+      if (!event || event.target === artModal) {
+        artModal.classList.remove('open');
+      }
+    }
+
+    // Formulário & Resumo DM
+    const orderForm = document.getElementById('orderForm');
+    const clientUser = document.getElementById('clientUser');
+    const packageSelect = document.getElementById('packageSelect');
+    const artText = document.getElementById('artText');
+    const characterName = document.getElementById('characterName');
+    const referenceStyle = document.getElementById('referenceStyle');
+    const mainColorPicker = document.getElementById('mainColorPicker');
+    const mainColorHex = document.getElementById('mainColorHex');
+    const details = document.getElementById('details');
+    const protocolDisplay = document.getElementById('protocolDisplay');
+    const dmPreview = document.getElementById('dmPreview');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    let currentProtocol = '#KYK-' + Math.floor(1000 + Math.random() * 9000);
+    protocolDisplay.textContent = 'Protocolo: ' + currentProtocol;
+
+    function updateSummary() {
+      const userVal = clientUser.value.trim() || '(não informado)';
+      const pkgVal = packageSelect.value;
+      const textVal = artText.value.trim() || '(a definir)';
+      const charVal = characterName.value.trim() || '(a definir)';
+      const refVal = referenceStyle.value.trim() || 'Livre / Padrão Kyokko';
+      const colorVal = mainColorHex.value.trim() || '#00f0ff';
+      const extraVal = details.value.trim() || 'Sem observações extras.';
+
+      dmPreview.textContent =
+`Oi @kyokkodesign.grafic! Quero fazer um pedido no Kyokko Space:
+* Protocolo: ${currentProtocol}
+* Meu @: ${userVal}
+* Pacote: ${pkgVal}
+* Texto na arte: ${textVal}
+* Personagem: ${charVal}
+* Referência: ${refVal}
+* Cor principal: ${colorVal}
+* Detalhes: ${extraVal}`;
+    }
+
+    mainColorPicker.addEventListener('input', (e) => {
+      mainColorHex.value = e.target.value.toUpperCase();
+      updateSummary();
+    });
+
+    [clientUser, packageSelect, artText, characterName, referenceStyle, mainColorHex, details].forEach((el) => {
+      el.addEventListener('input', updateSummary);
+      el.addEventListener('change', updateSummary);
+    });
+
+    function selectPreset(pkg, ref) {
+      packageSelect.value = pkg;
+      if (ref) {
+        referenceStyle.value = ref;
+      }
+      updateSummary();
+      document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentProtocol = '#KYK-' + Math.floor(1000 + Math.random() * 9000);
+      protocolDisplay.textContent = 'Protocolo: ' + currentProtocol;
+      updateSummary();
+      copyFeedback.textContent = 'Protocolo atualizado! Agora é só copiar e mandar na DM.';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(dmPreview.textContent);
+        copyFeedback.textContent = 'Pedido copiado! Cole na DM de @kyokkodesign.grafic.';
+      } catch (err) {
+        copyFeedback.textContent = 'Selecione o texto acima e copie manualmente (Ctrl+C).';
+      }
+    });
+
+    updateSummary();
+  </script>
+</body>
+</html>
